@@ -1,0 +1,197 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: #12121f;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  background: #12121f;
+  color: #fff;
+  gap: 20px;
+  padding: 0 28px 32px;
+  -webkit-app-region: drag;
+}
+
+/* invisible strip that acts as the window drag handle below traffic lights */
+.drag-zone {
+  width: 100%;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* ── Mode tabs ────────────────────────────── */
+.tabs {
+  display: flex;
+  background: #1c1c30;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  width: 220px;
+  -webkit-app-region: no-drag;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: #555;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── Ring timer ───────────────────────────── */
+.ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #1c1c30;
+  stroke-width: 10;
+}
+
+.ring-fg {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s linear, stroke 0.4s ease;
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.time {
+  font-size: 54px;
+  font-weight: 200;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sublabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+/* ── Controls ─────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  -webkit-app-region: no-drag;
+}
+
+.btn-start {
+  padding: 15px 52px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  -webkit-app-region: no-drag;
+}
+
+.btn-start:hover  { opacity: 0.82; }
+.btn-start:active { transform: scale(0.96); }
+
+.btn-reset {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1c1c30;
+  color: #555;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.btn-reset:hover { background: #252542; color: #999; }
+
+/* ── Session dots ─────────────────────────── */
+.sessions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sessions-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #3a3a55;
+  text-transform: uppercase;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1c1c30;
+  transition: background 0.4s;
+}
+
+.dot.done {
+  background: var(--accent);
+}
